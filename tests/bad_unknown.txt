@@ -1,0 +1,5 @@
+THEOREM
+  ghost : missing = missing
+PROOF
+  REFL
+END

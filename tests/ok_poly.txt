@@ -1,0 +1,15 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+DEF
+  id(t : TYPE, x : t) : t
+AS
+  x
+END
+
+THEOREM
+  at_nat (a : Nat) : id(Nat, a) = a
+PROOF
+  REFL
+END

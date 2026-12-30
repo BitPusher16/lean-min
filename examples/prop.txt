@@ -1,0 +1,29 @@
+# PROP is the sort of propositions. An arrow between propositions is a proposition.
+
+DATA
+  Nat = zero | succ(Nat)
+END
+
+THEOREM
+  keep (p : PROP) : p -> p
+PROOF
+  FUN (h : p) => h
+END
+
+THEOREM
+  apply (p : PROP, q : PROP) : p -> (p -> q) -> q
+PROOF
+  FUN (h : p) => FUN (f : p -> q) => f(h)
+END
+
+THEOREM
+  keep_again (p : PROP) : p -> p
+PROOF
+  keep(p)
+END
+
+THEOREM
+  refl_anyway (p : PROP, a : Nat) : p -> a = a
+PROOF
+  FUN (h : p) => REFL
+END

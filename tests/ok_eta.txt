@@ -1,0 +1,21 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+DEF
+  id(x : Nat) : Nat
+AS
+  x
+END
+
+DEF
+  eta : Nat -> Nat
+AS
+  FUN (x : Nat) => id(x)
+END
+
+THEOREM
+  eta_id (a : Nat) : eta(a) = a
+PROOF
+  REFL
+END

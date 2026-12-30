@@ -1,0 +1,43 @@
+# Iterating an endofunction respects addition:
+# f applied m + n times is f applied m times to the result of n times.
+
+DATA
+  Nat = zero | succ(Nat)
+END
+
+DEF
+  add(x : Nat, y : Nat) : Nat
+AS
+  MATCH y
+    CASE zero: x
+    CASE succ(k) WITH ih: succ(ih)
+  END
+END
+
+DEF
+  iter(t : TYPE, n : Nat, f : t -> t, x : t) : t
+AS
+  MATCH n
+    CASE zero: x
+    CASE succ(k) WITH ih: f(ih)
+  END
+END
+
+THEOREM
+  iter_shift (t : TYPE, n : Nat, f : t -> t, x : t) : iter(t, n, f, f(x)) = f(iter(t, n, f, x))
+PROOF
+  MATCH n
+    CASE zero: REFL
+    CASE succ(k) WITH ih: CONG(f, ih)
+  END
+END
+
+THEOREM
+  iter_add (t : TYPE, m : Nat, n : Nat, f : t -> t, x : t) : iter(t, add(m, n), f, x) = iter(t, m, f, iter(t, n, f, x))
+PROOF
+  MATCH n
+    CASE zero: REFL
+    CASE succ(k) WITH ih:
+      TRANS(CONG(f, ih), SYM(iter_shift(t, m, f, iter(t, k, f, x))))
+  END
+END

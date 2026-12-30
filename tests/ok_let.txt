@@ -1,0 +1,17 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+THEOREM
+  named (a : Nat) : a = a
+PROOF
+  LET x : Nat BE a IN
+  REFL(x)
+END
+
+THEOREM
+  named_proof (a : Nat) : a = a
+PROOF
+  LET h : a = a BE REFL IN
+  h
+END

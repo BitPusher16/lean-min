@@ -1,0 +1,54 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+# 1. compute-unfold (1 step): non-MATCH DEF applied to its parameter
+
+DEF
+  id_nat(x : Nat) : Nat
+AS
+  x
+END
+
+# 2. compute-zeta (1 step): LET substitution
+
+DEF
+  step_zeta(x : Nat) : Nat
+AS
+  LET y : Nat BE x IN y
+END
+
+# 3. compute-function (1 step): beta reduction
+
+DEF
+  step_beta(x : Nat) : Nat
+AS
+  (FUN (y : Nat) => y)(x)
+END
+
+# 4. compute-eta (1 step): FUN (y : Nat) => id_nat(y) contracts to id_nat
+
+DEF
+  step_eta : Nat -> Nat
+AS
+  FUN (y : Nat) => id_nat(y)
+END
+
+# 5. compute-case (1 step): MATCH-based DEF on a constructor head
+
+DEF
+  step_case(x : Nat) : Nat
+AS
+  MATCH x
+    CASE zero: zero
+    CASE succ(k) WITH r: r
+  END
+END
+
+# 6. compute-case on a concrete application inside a THEOREM goal
+
+THEOREM
+  case_on_zero : step_case(zero) = zero
+PROOF
+  REFL
+END

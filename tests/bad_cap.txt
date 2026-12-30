@@ -1,0 +1,3 @@
+DATA
+  Nat = Zero | succ(Nat)
+END

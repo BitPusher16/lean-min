@@ -1,0 +1,14 @@
+# h mentions a, so h is hidden in the cases. The goal does not mention h.
+
+DATA
+  Nat = zero | succ(Nat)
+END
+
+THEOREM
+  keep (a : Nat, h : a = a) : a = a
+PROOF
+  MATCH a
+    CASE zero: REFL
+    CASE succ(k): REFL
+  END
+END

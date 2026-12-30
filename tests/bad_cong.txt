@@ -1,0 +1,9 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+THEOREM
+  dep (a : Nat, b : Nat, h : a = b) : a = b
+PROOF
+  CONG(FUN (x : Nat) => REFL(x), h)
+END

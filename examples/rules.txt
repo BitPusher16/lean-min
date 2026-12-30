@@ -1,0 +1,48 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+DEF
+  id(x : Nat) : Nat
+AS
+  x
+END
+
+DEF
+  pick(a : Nat) : Nat
+AS
+  LET x : Nat BE a IN x
+END
+
+DEF
+  apply_id(a : Nat) : Nat
+AS
+  (FUN (x : Nat) => x)(a)
+END
+
+DEF
+  succ_eta : Nat -> Nat
+AS
+  FUN (x : Nat) => succ(x)
+END
+
+DEF
+  add(x : Nat, y : Nat) : Nat
+AS
+  MATCH y
+    CASE zero: x
+    CASE succ(k) WITH sum: succ(sum)
+  END
+END
+
+DEF
+  zero_plus(a : Nat) : Nat
+AS
+  add(a, zero)
+END
+
+DEF
+  one_plus(a : Nat) : Nat
+AS
+  add(a, succ(zero))
+END

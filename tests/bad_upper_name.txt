@@ -1,0 +1,5 @@
+THEOREM
+  t(P : PROP) : P -> P
+PROOF
+  FUN (h : P) => h
+END

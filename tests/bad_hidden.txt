@@ -1,0 +1,15 @@
+# f and h both mention a in their types, and the goal mentions both.
+# Matching on a hides them, so the goal is not allowed.
+
+DATA
+  Nat = zero | succ(Nat)
+END
+
+THEOREM
+  leak (a : Nat, f : (a = a) -> PROP, h : a = a) : f(h)
+PROOF
+  MATCH a
+    CASE zero: REFL
+    CASE succ(k): REFL
+  END
+END

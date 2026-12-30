@@ -1,0 +1,9 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+THEOREM
+  slip (a : Nat, b : Nat, h : a = b) : a = a
+PROOF
+  TRANS(h, h)
+END

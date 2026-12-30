@@ -1,0 +1,9 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+THEOREM
+  numbers : Nat
+PROOF
+  zero
+END

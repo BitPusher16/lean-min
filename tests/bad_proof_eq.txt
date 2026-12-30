@@ -1,0 +1,5 @@
+THEOREM
+  same (c : PROP, p : c, q : c) : p = q
+PROOF
+  REFL
+END

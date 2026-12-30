@@ -1,0 +1,33 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+DEF
+  id(x : Nat) : Nat
+AS
+  x
+END
+
+THEOREM
+  drop (a : Nat) : id(a) = a
+PROOF
+  REFL
+END
+
+THEOREM
+  back (a : Nat) : a = id(a)
+PROOF
+  SYM(drop(a))
+END
+
+THEOREM
+  across (a : Nat, b : Nat, h : a = b) : id(a) = b
+PROOF
+  TRANS(drop(a), h)
+END
+
+THEOREM
+  step (a : Nat, b : Nat, h : a = b) : succ(a) = succ(b)
+PROOF
+  CONG(succ, h)
+END

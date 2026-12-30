@@ -1,0 +1,18 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+DEF
+  box : TYPE
+AS
+  Nat
+END
+
+THEOREM
+  through (a : box) : a = a
+PROOF
+  MATCH a
+    CASE zero: REFL
+    CASE succ(k): REFL
+  END
+END

@@ -1,0 +1,9 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+THEOREM
+  wrap (a : Nat) : a = a
+PROOF
+  FUN (x : Nat) => REFL
+END

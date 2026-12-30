@@ -1,0 +1,5 @@
+THEOREM
+  bare (p : PROP) : p
+PROOF
+  REFL
+END

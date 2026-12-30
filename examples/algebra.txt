@@ -1,0 +1,144 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+DEF
+  id_nat(x : Nat) : Nat
+AS
+  x
+END
+
+DEF
+  eta_nat(f : Nat -> Nat) : Nat -> Nat
+AS
+  FUN (x : Nat) => f(x)
+END
+
+DEF
+  add(x : Nat, y : Nat) : Nat
+AS
+  MATCH y
+    CASE zero: x                     # y is zero, rewrite as x
+    CASE succ(k) WITH ih: succ(ih)   # y is succ(k), ih is add(x, succ(k)), rewrite as succ(add(x, succ(k))
+  END
+END
+
+DEF
+  double(x : Nat) : Nat
+AS
+  MATCH x
+    CASE zero: zero
+    CASE succ(k) WITH ih: succ(succ(ih))
+  END
+END
+
+# Exercises LET (compute-zeta), beta (compute-function), eta (compute-eta),
+# unfold (compute-unfold), and case (compute-case) inside one definition.
+
+DEF
+  norm_double(x : Nat) : Nat
+AS
+  LET f : Nat -> Nat BE eta_nat(double) IN
+    (FUN (y : Nat) => f(y))(x)
+END
+
+THEOREM
+  add_zero (a : Nat) : add(a, zero) = a
+PROOF
+  REFL
+END
+
+THEOREM
+  zero_add (a : Nat) : add(zero, a) = a
+PROOF
+  MATCH a
+    CASE zero: REFL
+    CASE succ(k) WITH ih: CONG(succ, ih)
+  END
+END
+
+THEOREM
+  add_succ (a : Nat, b : Nat) : add(a, succ(b)) = succ(add(a, b))
+PROOF
+  REFL
+END
+
+THEOREM
+  succ_add (a : Nat, b : Nat) : add(succ(a), b) = succ(add(a, b))
+PROOF
+  MATCH b
+    CASE zero: REFL
+    CASE succ(k) WITH ih: CONG(succ, ih)
+  END
+END
+
+THEOREM
+  add_comm (a : Nat, b : Nat) : add(a, b) = add(b, a)
+PROOF
+  MATCH b
+    CASE zero: SYM(zero_add(a))
+    CASE succ(k) WITH ih:
+      TRANS(add_succ(a, k), TRANS(CONG(succ, ih), SYM(succ_add(k, a))))
+  END
+END
+
+THEOREM
+  double_zero : double(zero) = zero
+PROOF
+  REFL
+END
+
+THEOREM
+  double_add_hom (a : Nat, b : Nat) : double(add(a, b)) = add(double(a), double(b))
+PROOF
+  MATCH a
+    CASE zero:
+      TRANS(CONG(double, zero_add(b)), SYM(zero_add(double(b))))
+    CASE succ(k) WITH ih:
+      TRANS(
+        CONG(double, succ_add(k, b)),
+        TRANS(
+          CONG(succ, CONG(succ, ih)),
+          SYM(
+            TRANS(
+              succ_add(succ(double(k)), double(b)),
+              CONG(succ, succ_add(double(k), double(b)))
+            )
+          )
+        )
+      )
+  END
+END
+
+## an alternative way to write double_add_hom:
+#THEOREM add_succ2 (x : Nat, y : Nat) :
+#  add(succ(succ(x)), y) = succ(succ(add(x, y)))
+#PROOF
+#  TRANS(succ_add(succ(x), y), CONG(succ, succ_add(x, y)))
+#END
+#
+#THEOREM double_add_hom (a : Nat, b : Nat) :
+#  double(add(a, b)) = add(double(a), double(b))
+#PROOF
+#  MATCH a
+#    CASE zero:
+#      TRANS(CONG(double, zero_add(b)), SYM(zero_add(double(b))))
+#    CASE succ(k) WITH ih:
+#      TRANS(
+#        CONG(double, succ_add(k, b)),
+#        TRANS(
+#          CONG(succ, CONG(succ, ih)),
+#          SYM(add_succ2(double(k), double(b)))
+#        )
+#      )
+#  END
+#END
+
+THEOREM
+  norm_double_matches_double (a : Nat) : norm_double(a) = double(a)
+PROOF
+  MATCH a
+    CASE zero: REFL
+    CASE succ(k) WITH ih: CONG(succ, CONG(succ, ih))
+  END
+END

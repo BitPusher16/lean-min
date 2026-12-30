@@ -1,0 +1,69 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+DATA
+  List = nil | cons(Nat, List)
+END
+
+DEF
+  append(xs : List, ys : List) : List
+AS
+  MATCH xs
+    CASE nil: ys
+    CASE cons(h, t) WITH ih: cons(h, ih)
+  END
+END
+
+DEF
+  reverse(xs : List) : List
+AS
+  MATCH xs
+    CASE nil: nil
+    CASE cons(h, t) WITH ih: append(ih, cons(h, nil))
+  END
+END
+
+THEOREM
+  append_nil (xs : List) : append(xs, nil) = xs
+PROOF
+  MATCH xs
+    CASE nil: REFL
+    CASE cons(h, t) WITH ih: CONG(cons(h), ih)
+  END
+END
+
+THEOREM
+  append_assoc (xs : List, ys : List, zs : List) : append(append(xs, ys), zs) = append(xs, append(ys, zs))
+PROOF
+  MATCH xs
+    CASE nil: REFL
+    CASE cons(h, t) WITH ih: CONG(cons(h), ih)
+  END
+END
+
+THEOREM
+  rev_append (xs : List, ys : List) : reverse(append(xs, ys)) = append(reverse(ys), reverse(xs))
+PROOF
+  MATCH xs
+    CASE nil: SYM(append_nil(reverse(ys)))
+    CASE cons(h, t) WITH ih:
+      TRANS(
+        CONG(FUN (l : List) => append(l, cons(h, nil)), ih),
+        append_assoc(reverse(ys), reverse(t), cons(h, nil))
+      )
+  END
+END
+
+THEOREM
+  rev_rev (xs : List) : reverse(reverse(xs)) = xs
+PROOF
+  MATCH xs
+    CASE nil: REFL
+    CASE cons(h, t) WITH ih:
+      TRANS(
+        rev_append(reverse(t), cons(h, nil)),
+        CONG(cons(h), ih)
+      )
+  END
+END

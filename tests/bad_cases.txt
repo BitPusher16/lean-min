@@ -1,0 +1,11 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+THEOREM
+  half (a : Nat) : a = a
+PROOF
+  MATCH a
+    CASE zero: REFL
+  END
+END

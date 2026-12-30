@@ -1,0 +1,36 @@
+# Peano induction. A property that holds of zero, and holds of succ(k)
+# whenever it holds of k, holds of every natural number. Addition is
+# associative by induction on the third argument.
+
+DATA
+  Nat = zero | succ(Nat)
+END
+
+DEF
+  add(x : Nat, y : Nat) : Nat
+AS
+  MATCH y
+    CASE zero: x
+    CASE succ(k) WITH ih: succ(ih)
+  END
+END
+
+THEOREM
+  induction (p : Nat -> PROP, base : p(zero), step : (k : Nat) -> p(k) -> p(succ(k)), n : Nat) : p(n)
+PROOF
+  MATCH n
+    CASE zero: base
+    CASE succ(k) WITH ih: step(k, ih)
+  END
+END
+
+THEOREM
+  add_assoc (a : Nat, b : Nat, c : Nat) : add(add(a, b), c) = add(a, add(b, c))
+PROOF
+  induction(
+    FUN (n : Nat) => add(add(a, b), n) = add(a, add(b, n)),
+    REFL,
+    FUN (k : Nat) => FUN (ih : add(add(a, b), k) = add(a, add(b, k))) => CONG(succ, ih),
+    c
+  )
+END

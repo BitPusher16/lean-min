@@ -1,0 +1,64 @@
+# Boolean algebra. Bool is data. Definitions: not, and, or.
+# The theorems are equations, proved by trying each constructor.
+
+DATA
+  Bool = true | false
+END
+
+DEF
+  not(a : Bool) : Bool
+AS
+  MATCH a
+    CASE true: false
+    CASE false: true
+  END
+END
+
+DEF
+  and(a : Bool, b : Bool) : Bool
+AS
+  MATCH a
+    CASE true: b
+    CASE false: false
+  END
+END
+
+DEF
+  or(a : Bool, b : Bool) : Bool
+AS
+  MATCH a
+    CASE true: true
+    CASE false: b
+  END
+END
+
+THEOREM
+  not_not (a : Bool) : not(not(a)) = a
+PROOF
+  MATCH a
+    CASE true: REFL
+    CASE false: REFL
+  END
+END
+
+# not (a and b) = (not a) or (not b)
+
+THEOREM
+  demorgan_and (a : Bool, b : Bool) : not(and(a, b)) = or(not(a), not(b))
+PROOF
+  MATCH a
+    CASE true: REFL
+    CASE false: REFL
+  END
+END
+
+# not (a or b) = (not a) and (not b)
+
+THEOREM
+  demorgan_or (a : Bool, b : Bool) : not(or(a, b)) = and(not(a), not(b))
+PROOF
+  MATCH a
+    CASE true: REFL
+    CASE false: REFL
+  END
+END

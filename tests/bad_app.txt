@@ -1,0 +1,9 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+DEF
+  id(a : Nat) : Nat
+AS
+  id(a)(a)
+END

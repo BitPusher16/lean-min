@@ -1,0 +1,16 @@
+DATA
+  Nat = zero | succ(Nat)
+END
+
+DEF
+  f(x : Nat) : Nat
+AS
+  MATCH x
+    CASE zero: zero
+    CASE succ(k):
+      MATCH k
+        CASE zero: zero
+        CASE succ(n): n
+      END
+  END
+END
