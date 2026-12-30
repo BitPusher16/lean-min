@@ -21,7 +21,12 @@ PROOF
 END
 ```
 
-Recommended starting point is docs/syntax.md, followed by docs/tutorial.md, docs/pseudocode.md, and docs/rewrites.md.
+- `docs/syntax.md` — grammar, names, and the checks the grammar does not express (recommended starting point)
+- `docs/tutorial.md` — writing a proof, from a data type through equality and implication
+- `docs/pseudocode.md` — parse, names, compute, and prove
+- `docs/rewrites.md` — the five term rewrites and the nine proof rewrites
+- `docs/walkthrough.md` — the log of `tests/ok_eta.txt`, then each computation rule
+- `docs/limitations-relative-to-lean.md` — what this checker leaves out of Lean
 
 From this directory:
 
